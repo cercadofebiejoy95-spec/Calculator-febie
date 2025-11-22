@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Styled Calculator</title>
+
+<style>
+    body {
+        background: #d8d4d9;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+    }
+
+    .calculator {
+        width: 330px;
+        background: #3a3a3a;
+        padding: 20px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .display {
+        width: %;
+        height: 80px;
+        background: #2b2b2b;
+        color: white;
+        font-size: 40px;
+        text-align: right;
+        padding: 20px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 60px;
+        font-size: 20px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        box-shadow: inset 0px 0px 4px rgba(0,0,0,0.4);
+    }
+
+    /* Colors from your screenshot */
+    .gray { background: #7b7b7b; color: white; }
+    .operator { background: #552a0d; color: white; }
+    .num { background: #09213f; color: white; }
+
+    .dot { background: #132d4d; color: white; }
+    .equal {
+        grid-column: span 2;
+        background: #552a0d;
+        color: white;
+        height: 60px;
+        font-size: 25px;
+        border-radius: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div id="display" class="display"></div>
+
+    <div class="buttons">
+        <button class="gray" onclick="clearDisplay()">C</button>
+        <button class="gray" onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="press('÷')">÷</button>
+        <button class="operator" onclick="press('×')">×</button>
+
+        <button class="num" onclick="press('7')">7</button>
+        <button class="num" onclick="press('8')">8</button>
+        <button class="num" onclick="press('9')">9</button>
+        <button class="operator" onclick="press('-')">−</button>
+
+        <button class="num" onclick="press('4')">4</button>
+        <button class="num" onclick="press('5')">5</button>
+        <button class="num" onclick="press('6')">6</button>
+        <button class="operator" onclick="press('+')">+</button>
+
+        <button class="num" onclick="press('1')">1</button>
+        <button class="num" onclick="press('2')">2</button>
+        <button class="num" onclick="press('3')">3</button>
+        <button class="num" onclick="press('0')">0</button>
+
+        <button class="dot" onclick="press('.')">.</button>
+        <button class="equal" onclick="solve()">=</button>
+    </div>
+
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function press(val) {
+        display.innerHTML += val;
+    }
+
+    function clearDisplay() {
+        display.innerHTML = "";
+    }
+
+    function deleteLast() {
+        display.innerHTML = display.innerHTML.slice(0, -1);
+    }
+
+    function solve() {
+        let exp = display.innerHTML;
+
+        // Replace symbols with JS operators
+        exp = exp.replace(/×/g, '*');
+        exp = exp.replace(/÷/g, '/');
+
+        try {
+            display.innerHTML = eval(exp);
+        } catch {
+            display.innerHTML = "Error";
+        }
+    }
+</script>
+
+</body>
+</html> 
